@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Значок PDF</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .pdf-icon {
+            width: 120px;
+            height: 150px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .pdf-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .corner {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 20px 20px 0;
+            border-color: transparent #e74c3c transparent transparent;
+        }
+
+        .header {
+            height: 35px;
+            background-color: #e74c3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-text {
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lines {
+            width: 100%;
+        }
+
+        .line {
+            height: 4px;
+            background-color: #e0e0e0;
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+
+        .line.short {
+            width: 70%;
+        }
+
+        .line.medium {
+            width: 85%;
+        }
+
+        .pdf-text {
+            margin-top: 15px;
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+<div class="pdf-icon">
+    <div class="page">
+        <div class="corner"></div>
+        <div class="header">
+            <div class="header-text">PDF</div>
+        </div>
+        <div class="content">
+            <div class="lines">
+                <div class="line"></div>
+                <div class="line short"></div>
+                <div class="line medium"></div>
+                <div class="line"></div>
+                <div class="line short"></div>
+            </div>
+            <div class="pdf-text">PDF</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

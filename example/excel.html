@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Значок Excel</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .excel-icon {
+            width: 120px;
+            height: 150px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 0 auto 20px;
+        }
+
+        .excel-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .corner {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 20px 20px 0;
+            border-color: transparent #107c41 transparent transparent;
+        }
+
+        .header {
+            height: 35px;
+            background-color: #107c41;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-text {
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 3px;
+        }
+
+        .cell {
+            background-color: #e4f4e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #333;
+            border-radius: 2px;
+        }
+
+        .cell.header-cell {
+            background-color: #d1e8d9;
+            color: #107c41;
+        }
+
+        .excel-text {
+            margin-top: 15px;
+            color: #107c41;
+            font-weight: bold;
+            font-size: 24px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .caption {
+            color: #555;
+            margin-top: 10px;
+            font-size: 16px;
+            max-width: 200px;
+            margin: 15px auto 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="excel-icon">
+        <div class="page">
+            <div class="corner"></div>
+            <div class="header">
+                <div class="header-text">XLSX</div>
+            </div>
+            <div class="content">
+                <div class="table">
+                    <div class="cell header-cell">A</div>
+                    <div class="cell header-cell">B</div>
+                    <div class="cell header-cell">C</div>
+                    <div class="cell header-cell">D</div>
+
+                    <div class="cell">125</div>
+                    <div class="cell">234</div>
+                    <div class="cell">358</div>
+                    <div class="cell">492</div>
+
+                    <div class="cell">84</div>
+                    <div class="cell">156</div>
+                    <div class="cell">278</div>
+                    <div class="cell">324</div>
+
+                    <div class="cell">=SUM</div>
+                    <div class="cell">=SUM</div>
+                    <div class="cell">=SUM</div>
+                    <div class="cell">=SUM</div>
+
+                    <div class="cell">409</div>
+                    <div class="cell">645</div>
+                    <div class="cell">934</div>
+                    <div class="cell">1216</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="excel-text">Excel</div>
+    <div class="caption">Наведите курсор для просмотра<br>документа XLSX</div>
+</div>
+</body>
+</html>
