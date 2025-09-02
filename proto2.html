@@ -175,11 +175,22 @@
         .template-preview {
             font-size: 32px;
             margin-bottom: 8px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .template-name {
             font-size: 12px;
             color: #718096;
+            font-weight: 600;
+        }
+
+        .template-desc {
+            font-size: 10px;
+            color: #a0aec0;
+            margin-top: 4px;
         }
 
         .download-btn {
@@ -192,6 +203,29 @@
 
         .download-btn:hover {
             background: #3da16a;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            background: #edf2f7;
+            color: #4a5568;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #6e8efb;
+            color: white;
         }
 
         @media (max-width: 900px) {
@@ -213,12 +247,11 @@
 
     // Предопределенные иконки
     const iconTemplates = [
-        { name: "PDF Документ", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #e74c3c transparent transparent;"></div><div style="height: 30px; background: #e74c3c; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">PDF</div><div style="padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 90px;"><div style="font-size: 32px; color: #e74c3c; font-weight: bold;">PDF</div></div></div>' },
-        { name: "Excel Документ", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #107c41 transparent transparent;"></div><div style="height: 30px; background: #107c41; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">XLSX</div><div style="padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; height: 90px;"><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">A</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">B</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">C</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">1</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">2</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">3</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">4</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">5</div><div style="background: #e4f4e9; text-align: center; padding: 3px; font-size: 10px;">6</div></div></div>' },
-        { name: "Word Документ", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #2b579a transparent transparent;"></div><div style="height: 30px; background: #2b579a; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">DOCX</div><div style="padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 90px;"><div style="font-size: 32px; color: #2b579a; font-weight: bold;">W</div></div></div>' },
-        { name: "Изображение", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #3498db transparent transparent;"></div><div style="height: 30px; background: #3498db; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">IMG</div><div style="padding: 15px; display: flex; align-items: center; justify-content: center; height: 90px;"><div style="width: 50px; height: 40px; border: 2px solid #3498db; border-radius: 5px; position: relative;"><div style="position: absolute; width: 20px; height: 20px; background: #3498db; border-radius: 50%; top: 5px; left: 15px;"></div><div style="position: absolute; width: 30px; height: 15px; border-bottom: 2px solid #3498db; bottom: 5px; left: 10px;"></div></div></div></div>' },
-        { name: "Папка", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="height: 20px; background: #ffc107; width: 60px; border-radius: 5px 5px 0 0; margin-left: 10px;"></div><div style="height: 100px; background: #ffc107; border-radius: 5px; margin-top: -5px; display: flex; align-items: center; justify-content: center;"><div style="width: 70px; height: 60px; background: rgba(255,255,255,0.3); border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; padding: 5px;"><div style="width: 15px; height: 15px; background: white; margin: 3px; border-radius: 2px;"></div><div style="width: 15px; height: 15px; background: white; margin: 3px; border-radius: 2px;"></div><div style="width: 15px; height: 15px; background: white; margin: 3px; border-radius: 2px;"></div><div style="width: 15px; height: 15px; background: white; margin: 3px; border-radius: 2px;"></div></div></div></div>' },
-        { name: "Архив", html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #e67e22 transparent transparent;"></div><div style="height: 30px; background: #e67e22; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">ZIP</div><div style="padding: 15px; display: flex; align-items: center; justify-content: center; height: 90px;"><div style="width: 60px; height: 40px; position: relative;"><div style="width: 60px; height: 10px; background: #e67e22; border-radius: 3px 3px 0 0;"></div><div style="width: 60px; height: 30px; background: #f39c12; border-radius: 0 0 3px 3px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">ZIP</div></div></div></div>' }
+        {
+            name: "PDF Документ",
+            category: "Документы",
+            html: '<div style="width: 100px; height: 120px; background: white; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; overflow: hidden;"><div style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent #e74c3c transparent transparent;"></div><div style="height: 30px; background: #e74c3c; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">PDF</div><div style="padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 90px;"><div style="font-size: 32px; color: #e74c3c; font-weight: bold;">PDF</div></div></div>'
+        }
     ];
 
     const HtmlToSvgConverter = () => {
@@ -227,7 +260,16 @@
         const [width, setWidth] = useState(300);
         const [height, setHeight] = useState(200);
         const [svgData, setSvgData] = useState('');
+        const [activeCategory, setActiveCategory] = useState('Все');
         const previewRef = useRef(null);
+
+        // Получить все уникальные категории
+        const categories = ['Все', ...new Set(iconTemplates.map(template => template.category))];
+
+        // Отфильтровать шаблоны по категории
+        const filteredTemplates = activeCategory === 'Все'
+            ? iconTemplates
+            : iconTemplates.filter(template => template.category === activeCategory);
 
         // Функция для преобразования HTML в SVG
         const convertToSvg = () => {
@@ -357,8 +399,21 @@
                     </button>
 
                     <h3 style={{ marginTop: '20px', marginBottom: '10px' }}>Выберите шаблон иконки:</h3>
+
+                    <div className="filter-controls">
+                        {categories.map(category => (
+                            <button
+                                key={category}
+                                className={`filter-btn ${activeCategory === category ? 'active' : ''}`}
+                                onClick={() => setActiveCategory(category)}
+                            >
+                                {category}
+                            </button>
+                        ))}
+                    </div>
+
                     <div className="templates">
-                        {iconTemplates.map((template, index) => (
+                        {filteredTemplates.map((template, index) => (
                             <div
                                 key={index}
                                 className="template"
@@ -369,6 +424,9 @@
                                     dangerouslySetInnerHTML={{ __html: template.html }}
                                 />
                                 <div className="template-name">{template.name}</div>
+                                {template.desc && (
+                                    <div className="template-desc">{template.desc}</div>
+                                )}
                             </div>
                         ))}
                     </div>

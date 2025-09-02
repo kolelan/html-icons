@@ -1,0 +1,9 @@
+html-to-svg-converter-proto1/
+│
+├── index.html
+├── styles/
+│   └── main.css
+├── scripts/
+│   ├── app.js
+│   └── templates.js
+└── README.md
